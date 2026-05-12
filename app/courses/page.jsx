@@ -1,6 +1,12 @@
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-import { BookOpen, Clock3 } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Sidebar from "@/components/Sidebar";
+
+
+import {
+  BookOpen,
+  Clock3,
+  ArrowRight,
+} from "lucide-react";
 
 export default function Courses() {
 
@@ -41,24 +47,26 @@ export default function Courses() {
       {/* Sidebar */}
       <Sidebar />
 
-      {/* Main Content */}
-      <div className="w-full">
+      {/* Main */}
+      <div className="flex-1">
 
         {/* Navbar */}
         <Navbar />
 
-        {/* Page Content */}
+        {/* Content */}
         <div className="p-6">
 
-          {/* Heading */}
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-800">
+          {/* Hero Section */}
+          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-8 text-white shadow-lg mb-8">
+
+            <h1 className="text-4xl font-bold">
               My Courses
             </h1>
 
-            <p className="text-gray-500 mt-1">
-              View all enrolled courses and progress
+            <p className="mt-2 text-indigo-100">
+              Track your enrolled courses, progress, and learning journey.
             </p>
+
           </div>
 
           {/* Course Grid */}
@@ -68,34 +76,37 @@ export default function Courses() {
 
               <div
                 key={course.id}
-                className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition duration-300"
+                className="bg-white/80 backdrop-blur-lg border border-gray-200 rounded-3xl p-6 shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300"
               >
 
                 {/* Top */}
                 <div className="flex items-center justify-between mb-5">
 
-                  <div className="bg-indigo-100 p-3 rounded-xl">
-                    <BookOpen className="text-indigo-600" />
+                  <div className="bg-indigo-100 p-4 rounded-2xl">
+                    <BookOpen
+                      className="text-indigo-600"
+                      size={24}
+                    />
                   </div>
 
-                  <span className="text-sm bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">
+                  <span className="text-xs font-semibold bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full">
                     {course.credit} Credits
                   </span>
 
                 </div>
 
                 {/* Course Name */}
-                <h2 className="text-xl font-bold text-gray-800 mb-2">
+                <h2 className="text-2xl font-bold text-gray-800 mb-2">
                   {course.name}
                 </h2>
 
                 {/* Teacher */}
-                <p className="text-gray-500 mb-4">
+                <p className="text-gray-500 mb-5">
                   Instructor: {course.teacher}
                 </p>
 
-                {/* Progress */}
-                <div className="mb-3 flex items-center justify-between text-sm">
+                {/* Progress Info */}
+                <div className="flex items-center justify-between text-sm mb-2">
 
                   <span className="text-gray-600">
                     Course Progress
@@ -108,11 +119,13 @@ export default function Courses() {
                 </div>
 
                 {/* Progress Bar */}
-                <div className="w-full bg-gray-200 h-3 rounded-full overflow-hidden mb-5">
+                <div className="w-full bg-gray-200 h-3 rounded-full overflow-hidden mb-6">
 
                   <div
-                    className="bg-indigo-600 h-3 rounded-full"
-                    style={{ width: `${course.progress}%` }}
+                    className="bg-gradient-to-r from-indigo-500 to-purple-500 h-3 rounded-full"
+                    style={{
+                      width: `${course.progress}%`,
+                    }}
                   ></div>
 
                 </div>
@@ -121,17 +134,27 @@ export default function Courses() {
                 <div className="flex items-center justify-between">
 
                   <div className="flex items-center gap-2 text-gray-500 text-sm">
+
                     <Clock3 size={16} />
-                    Ongoing
+
+                    <span>
+                      Ongoing
+                    </span>
+
                   </div>
 
-                  <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl transition">
+                  <button className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-2xl transition duration-300 hover:shadow-lg">
+
                     View Details
+
+                    <ArrowRight size={16} />
+
                   </button>
 
                 </div>
 
               </div>
+
             ))}
 
           </div>

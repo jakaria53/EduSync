@@ -1,9 +1,13 @@
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-import { FileText, Calendar, Upload } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Sidebar from "@/components/Sidebar";
+import {
+  FileText,
+  Calendar,
+  Upload,
+  CheckCircle,
+} from "lucide-react";
 
 export default function Assignments() {
-
   const assignments = [
     {
       id: 1,
@@ -34,47 +38,47 @@ export default function Assignments() {
       {/* Sidebar */}
       <Sidebar />
 
-      {/* Main Content */}
-      <div className="w-full">
+      {/* Main */}
+      <div className="flex-1">
 
         {/* Navbar */}
         <Navbar />
 
         <div className="p-6">
 
-          {/* Heading */}
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-800">
+          {/* Header */}
+          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-8 text-white shadow-lg mb-8">
+            <h1 className="text-4xl font-bold">
               Assignments
             </h1>
 
-            <p className="text-gray-500 mt-1">
-              Manage your assignments and submissions
+            <p className="mt-2 text-indigo-100">
+              Track deadlines, manage submissions, and stay productive.
             </p>
           </div>
 
-          {/* Grid */}
+          {/* Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 
             {assignments.map((a) => (
 
               <div
                 key={a.id}
-                className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition"
+                className="bg-white/80 backdrop-blur-lg border border-gray-200 rounded-3xl p-6 shadow-md hover:shadow-2xl hover:-translate-y-1 transition duration-300"
               >
 
                 {/* Top */}
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between mb-5">
 
-                  <div className="bg-indigo-100 p-3 rounded-xl">
-                    <FileText className="text-indigo-600" />
+                  <div className="bg-indigo-100 p-4 rounded-2xl">
+                    <FileText className="text-indigo-600" size={24} />
                   </div>
 
                   <span
-                    className={`text-sm px-3 py-1 rounded-full ${
+                    className={`text-xs font-semibold px-4 py-2 rounded-full ${
                       a.status === "Submitted"
-                        ? "bg-green-100 text-green-600"
-                        : "bg-yellow-100 text-yellow-600"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-yellow-100 text-yellow-700"
                     }`}
                   >
                     {a.status}
@@ -83,32 +87,49 @@ export default function Assignments() {
                 </div>
 
                 {/* Title */}
-                <h2 className="text-xl font-bold text-gray-800 mb-2">
+                <h2 className="text-2xl font-bold text-gray-800 mb-2">
                   {a.title}
                 </h2>
 
                 {/* Course */}
-                <p className="text-gray-500 mb-4">
-                  Course: {a.course}
+                <p className="text-gray-500 mb-5">
+                  {a.course}
                 </p>
 
                 {/* Deadline */}
-                <div className="flex items-center gap-2 text-gray-600 mb-5">
-                  <Calendar size={16} className="text-indigo-600" />
-                  Deadline: {a.deadline}
+                <div className="flex items-center gap-2 text-sm text-gray-600 mb-6">
+                  <Calendar
+                    size={18}
+                    className="text-indigo-600"
+                  />
+
+                  <span>
+                    Deadline: {a.deadline}
+                  </span>
                 </div>
 
                 {/* Button */}
                 <button
                   disabled={a.status === "Submitted"}
-                  className={`w-full flex items-center justify-center gap-2 py-2 rounded-xl transition ${
+                  className={`w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-medium transition duration-300 ${
                     a.status === "Submitted"
-                      ? "bg-gray-300 cursor-not-allowed text-gray-600"
-                      : "bg-indigo-600 hover:bg-indigo-700 text-white"
+                      ? "bg-green-100 text-green-700 cursor-not-allowed"
+                      : "bg-indigo-600 hover:bg-indigo-700 text-white hover:shadow-lg"
                   }`}
                 >
-                  <Upload size={16} />
-                  {a.status === "Submitted" ? "Submitted" : "Submit Now"}
+
+                  {a.status === "Submitted" ? (
+                    <>
+                      <CheckCircle size={18} />
+                      Submitted
+                    </>
+                  ) : (
+                    <>
+                      <Upload size={18} />
+                      Submit Assignment
+                    </>
+                  )}
+
                 </button>
 
               </div>
@@ -116,7 +137,6 @@ export default function Assignments() {
             ))}
 
           </div>
-
         </div>
       </div>
     </div>

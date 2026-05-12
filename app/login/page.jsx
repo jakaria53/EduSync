@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -17,10 +18,11 @@ export default function Login() {
     } else {
       alert("Please enter email and password");
     }
+    
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-200 via-purple-300 to-pink-200 px-4">
 
       {/* Login Card */}
       <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8">
@@ -28,7 +30,7 @@ export default function Login() {
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
           <div className="bg-indigo-100 p-4 rounded-full">
-            <GraduationCap className="text-indigo-600" size={40} />
+            <GraduationCap className="text-red-300" size={40} />
           </div>
 
           <h1 className="text-3xl font-bold text-gray-800 mt-4">
@@ -100,13 +102,17 @@ export default function Login() {
           Login
         </button>
 
-        {/* Bottom Text */}
-        <p className="text-center text-gray-500 text-sm mt-6">
-          Don’t have an account?
-          <span className="text-indigo-600 font-medium cursor-pointer ml-1 hover:underline">
-            Register
-          </span>
-        </p>
+      <p className="text-center text-gray-500 text-sm mt-6">
+  Don’t have an account?
+
+  <Link
+    href="/register"
+    className="text-indigo-600 font-medium ml-1 hover:underline"
+  >
+    Register here
+  </Link>
+
+</p>
 
       </div>
     </div>

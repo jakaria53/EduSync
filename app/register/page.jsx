@@ -2,109 +2,170 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, GraduationCap } from "lucide-react";
+import {
+  GraduationCap,
+  Eye,
+  EyeOff,
+  Mail,
+  Lock,
+  User,
+} from "lucide-react";
 
-export default function Login() {
+export default function Register() {
   const router = useRouter();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
 
-  const handleLogin = () => {
-    if (email && password) {
-      router.push("/dashboard");
-    } else {
-      alert("Please enter email and password");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleRegister = () => {
+    if (
+      !form.name ||
+      !form.email ||
+      !form.password ||
+      !form.confirmPassword
+    ) {
+      alert("Please fill all fields");
+      return;
     }
+
+    if (form.password !== form.confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    // later connect backend here
+    router.push("/dashboard");
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-300 via-purple-400 to-pink-200 px-4">
 
-      {/* Login Card */}
+      {/* Card */}
       <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8">
 
-        {/* Logo */}
-        <div className="flex flex-col items-center mb-8">
-          <div className="bg-indigo-100 p-4 rounded-full">
-            <GraduationCap className="text-indigo-600" size={40} />
+        {/* Header */}
+        <div className="text-center mb-8">
+
+          <div className="bg-indigo-100 p-4 rounded-full w-fit mx-auto shadow-md">
+            <GraduationCap className="text-cyan-400" size={40} />
           </div>
 
           <h1 className="text-3xl font-bold text-gray-800 mt-4">
-            Student Portal
+            Create Account
           </h1>
 
           <p className="text-gray-500 text-sm mt-2">
-            Login to continue your dashboard
+            Register to access student portal
           </p>
+
+        </div>
+
+        {/* Name */}
+        <div className="mb-4 relative">
+
+          <User className="absolute left-3 top-3.5 text-gray-400" size={18} />
+
+          <input
+            name="name"
+            type="text"
+            placeholder="Full Name"
+            className="w-full border border-gray-300 rounded-xl pl-10 p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            onChange={handleChange}
+          />
+
         </div>
 
         {/* Email */}
-        <div className="mb-5">
-          <label className="block text-gray-700 mb-2 text-sm font-medium">
-            Email Address
-          </label>
+        <div className="mb-4 relative">
+
+          <Mail className="absolute left-3 top-3.5 text-gray-400" size={18} />
 
           <input
+            name="email"
             type="email"
-            placeholder="Enter your email"
-            className="w-full border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
-            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email Address"
+            className="w-full border border-gray-300 rounded-xl pl-10 p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            onChange={handleChange}
           />
+
         </div>
 
         {/* Password */}
-        <div className="mb-3">
-          <label className="block text-gray-700 mb-2 text-sm font-medium">
-            Password
-          </label>
+        <div className="mb-4 relative">
 
-          <div className="relative">
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Enter your password"
-              className="w-full border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-              onChange={(e) => setPassword(e.target.value)}
-            />
+          <Lock className="absolute left-3 top-3.5 text-gray-400" size={18} />
 
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-3 text-gray-500"
-            >
-              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-            </button>
-          </div>
+          <input
+            name="password"
+            type={showPassword ? "text" : "password"}
+            placeholder="Password"
+            className="w-full border border-gray-300 rounded-xl pl-10 p-3 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            onChange={handleChange}
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-3 top-3 text-gray-500"
+          >
+            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </button>
+
         </div>
 
-        {/* Remember + Forgot */}
-        <div className="flex items-center justify-between mb-6 text-sm">
+        {/* Confirm Password */}
+        <div className="mb-5 relative">
 
-          <label className="flex items-center gap-2 text-gray-600">
-            <input type="checkbox" />
-            Remember me
-          </label>
+          <Lock className="absolute left-3 top-3.5 text-gray-400" size={18} />
 
-          <button className="text-indigo-600 hover:underline">
-            Forgot Password?
+          <input
+            name="confirmPassword"
+            type={showConfirm ? "text" : "password"}
+            placeholder="Confirm Password"
+            className="w-full border border-gray-300 rounded-xl pl-10 p-3 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            onChange={handleChange}
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowConfirm(!showConfirm)}
+            className="absolute right-3 top-3 text-gray-500"
+          >
+            {showConfirm ? <EyeOff size={20} /> : <Eye size={20} />}
           </button>
 
         </div>
 
         {/* Button */}
         <button
-          onClick={handleLogin}
-          className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold transition duration-300 shadow-md"
+          onClick={handleRegister}
+          className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold shadow-md transition"
         >
-          Login
+          Create Account
         </button>
 
-        {/* Bottom Text */}
+        {/* Login Link */}
         <p className="text-center text-gray-500 text-sm mt-6">
-          Don’t have an account?
-          <span className="text-indigo-600 font-medium cursor-pointer ml-1 hover:underline">
-            Register
+          Already have an account?
+          <span
+            onClick={() => router.push("/login")}
+            className="text-indigo-600 font-medium ml-1 cursor-pointer hover:underline"
+          >
+            Login
           </span>
         </p>
 

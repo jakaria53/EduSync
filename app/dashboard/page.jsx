@@ -1,14 +1,39 @@
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-import {
-  BookOpen,
-  FileText,
-  Bell,
-  GraduationCap,
-  Clock3,
-} from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Sidebar from "@/components/Sidebar"; 
+import { BookOpen, FileText, Bell, GraduationCap, Clock3 } from "lucide-react";
 
 export default function Dashboard() {
+
+  const stats = [
+    {
+      id: 1,
+      title: "Total Courses",
+      value: "6",
+      icon: <BookOpen className="text-indigo-600" />,
+      color: "bg-indigo-100",
+    },
+    {
+      id: 2,
+      title: "Assignments",
+      value: "4",
+      icon: <FileText className="text-pink-600" />,
+      color: "bg-pink-100",
+    },
+    {
+      id: 3,
+      title: "Attendance",
+      value: "92%",
+      icon: <GraduationCap className="text-green-600" />,
+      color: "bg-green-100",
+    },
+    {
+      id: 4,
+      title: "Notices",
+      value: "3",
+      icon: <Bell className="text-yellow-600" />,
+      color: "bg-yellow-100",
+    },
+  ];
 
   const assignments = [
     {
@@ -35,172 +60,96 @@ export default function Dashboard() {
       {/* Sidebar */}
       <Sidebar />
 
-      {/* Main Content */}
-      <div className="w-full">
+      {/* Main */}
+      <div className="flex-1">
 
-        {/* Navbar */}
         <Navbar />
 
-        {/* Dashboard Content */}
         <div className="p-6">
 
-          {/* Welcome */}
+          {/* Header */}
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-800">
-              Welcome Back 👋
+            <h1 className="text-3xl font-bold text-gray-800 text-center">
+              Welcome Back 
             </h1>
 
-            <p className="text-gray-500 mt-1">
+            <p className="text-gray-500 mt-1 text-center">
               Here’s what’s happening today
             </p>
+            
           </div>
+          <br />
 
-          {/* Cards */}
+          {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
 
-            {/* Card 1 */}
-            <div className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
+            {stats.map((item) => (
+              <div
+                key={item.id}
+                className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition"
+              >
+                <div className="flex items-center justify-between">
 
-              <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-gray-500 text-sm">
+                      {item.title}
+                    </p>
 
-                <div>
-                  <p className="text-gray-500 text-sm">
-                    Total Courses
-                  </p>
+                    <h2 className="text-3xl font-bold text-gray-800 mt-2">
+                      {item.value}
+                    </h2>
+                  </div>
 
-                  <h2 className="text-3xl font-bold text-gray-800 mt-2">
-                    6
-                  </h2>
+                  <div className={`${item.color} p-4 rounded-xl`}>
+                    {item.icon}
+                  </div>
+
                 </div>
-
-                <div className="bg-indigo-100 p-4 rounded-xl">
-                  <BookOpen className="text-indigo-600" />
-                </div>
-
               </div>
-            </div>
-
-            {/* Card 2 */}
-            <div className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
-
-              <div className="flex items-center justify-between">
-
-                <div>
-                  <p className="text-gray-500 text-sm">
-                    Assignments
-                  </p>
-
-                  <h2 className="text-3xl font-bold text-gray-800 mt-2">
-                    4
-                  </h2>
-                </div>
-
-                <div className="bg-pink-100 p-4 rounded-xl">
-                  <FileText className="text-pink-600" />
-                </div>
-
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
-
-              <div className="flex items-center justify-between">
-
-                <div>
-                  <p className="text-gray-500 text-sm">
-                    Attendance
-                  </p>
-
-                  <h2 className="text-3xl font-bold text-gray-800 mt-2">
-                    92%
-                  </h2>
-                </div>
-
-                <div className="bg-green-100 p-4 rounded-xl">
-                  <GraduationCap className="text-green-600" />
-                </div>
-
-              </div>
-            </div>
-
-            {/* Card 4 */}
-            <div className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
-
-              <div className="flex items-center justify-between">
-
-                <div>
-                  <p className="text-gray-500 text-sm">
-                    Notices
-                  </p>
-
-                  <h2 className="text-3xl font-bold text-gray-800 mt-2">
-                    3
-                  </h2>
-                </div>
-
-                <div className="bg-yellow-100 p-4 rounded-xl">
-                  <Bell className="text-yellow-600" />
-                </div>
-
-              </div>
-            </div>
+            ))}
 
           </div>
 
           {/* Bottom Grid */}
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
 
-            {/* Recent Assignments */}
+            {/* Assignments */}
             <div className="xl:col-span-2 bg-white rounded-2xl shadow-md p-6">
 
-              <div className="flex items-center justify-between mb-6">
-
-                <h2 className="text-xl font-bold text-gray-800">
-                  Recent Assignments
-                </h2>
-
-                <button className="text-indigo-600 text-sm hover:underline">
-                  View All
-                </button>
-
-              </div>
+              <h2 className="text-xl font-bold text-gray-800 mb-6">
+                Recent Assignments
+              </h2>
 
               <div className="space-y-4">
 
-                {assignments.map((assignment) => (
-
+                {assignments.map((a) => (
                   <div
-                    key={assignment.id}
-                    className="flex items-center justify-between border border-gray-200 rounded-xl p-4 hover:bg-gray-50 transition"
+                    key={a.id}
+                    className="flex items-center justify-between border rounded-xl p-4 hover:bg-gray-50 transition"
                   >
-
                     <div>
                       <h3 className="font-semibold text-gray-800">
-                        {assignment.title}
+                        {a.title}
                       </h3>
 
                       <p className="text-sm text-gray-500">
-                        Deadline: {assignment.deadline}
+                        Deadline: {a.deadline}
                       </p>
                     </div>
 
                     <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition">
                       Submit
                     </button>
-
                   </div>
-
                 ))}
 
               </div>
-
             </div>
 
-            {/* Schedule + Notices */}
+            {/* Right Side */}
             <div className="space-y-6">
 
-              {/* Today's Schedule */}
+              {/* Schedule */}
               <div className="bg-white rounded-2xl shadow-md p-6">
 
                 <h2 className="text-xl font-bold text-gray-800 mb-5">
@@ -218,7 +167,6 @@ export default function Dashboard() {
                       <h3 className="font-semibold text-gray-700">
                         Web Technology
                       </h3>
-
                       <p className="text-sm text-gray-500">
                         10:00 AM
                       </p>
@@ -234,7 +182,6 @@ export default function Dashboard() {
                       <h3 className="font-semibold text-gray-700">
                         Database Lab
                       </h3>
-
                       <p className="text-sm text-gray-500">
                         1:00 PM
                       </p>
@@ -242,6 +189,7 @@ export default function Dashboard() {
                   </div>
 
                 </div>
+
               </div>
 
               {/* Notices */}
@@ -253,15 +201,13 @@ export default function Dashboard() {
 
                 <div className="space-y-3">
 
-                  {notices.map((notice, index) => (
-
+                  {notices.map((n, i) => (
                     <div
-                      key={index}
-                      className="bg-gray-100 rounded-xl p-3 text-sm text-gray-700"
+                      key={i}
+                      className="bg-gray-100 p-3 rounded-xl text-sm text-gray-700 hover:bg-gray-200 transition"
                     >
-                      {notice}
+                      {n}
                     </div>
-
                   ))}
 
                 </div>

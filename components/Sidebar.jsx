@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
 import {
   LayoutDashboard,
   BookOpen,
@@ -13,6 +15,9 @@ import {
 } from "lucide-react";
 
 export default function Sidebar() {
+
+  const router = useRouter();
+
   return (
     <div className="w-[260px] min-h-screen bg-[#111827] text-white flex flex-col justify-between p-5">
 
@@ -92,8 +97,11 @@ export default function Sidebar() {
         </nav>
       </div>
 
-      {/* Bottom Section */}
-      <button className="flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500 hover:bg-red-600 transition duration-300">
+      {/* Logout */}
+      <button
+        onClick={() => router.push("/login")}
+        className="flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500 hover:bg-red-600 transition duration-300"
+      >
 
         <LogOut size={20} />
         Logout
